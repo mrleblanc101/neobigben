@@ -99,12 +99,14 @@ const overlapping = computed(() => new Set(entries.value
             </div>
 
             <template v-for="row in rows" :key="row.key">
-                <div v-if="row.type === 'gap'" class="stripes flex h-9 items-center gap-3 rounded-lg border border-dashed border-muted-foreground/30 pr-1.5 pl-3">
-                    <span class="inline-flex items-center gap-1.5 text-base text-muted-foreground">
-                        <Pause class="size-4" />
-                        Pause · <span class="font-mono">{{ formatMinutes(toMinutes(row.end) - toMinutes(row.start)) }}</span>
-                    </span>
-                    <span class="font-mono text-base text-muted-foreground/70">{{ row.start }} – {{ row.end }}</span>
+                <div v-if="row.type === 'gap'" class="stripes flex items-center gap-3 rounded-lg border border-dashed border-muted-foreground/30 py-2 pr-1.5 pl-3">
+                    <div class="flex flex-col gap-1.5">
+                        <span class="inline-flex items-center gap-1.5 text-base whitespace-nowrap text-muted-foreground">
+                            <Pause class="size-4" />
+                            Pause · <span class="font-mono">{{ formatMinutes(toMinutes(row.end) - toMinutes(row.start)) }}</span>
+                        </span>
+                        <span class="font-mono text-base whitespace-nowrap text-muted-foreground/70">{{ row.start }} – {{ row.end }}</span>
+                    </div>
                     <Button variant="ghost" size="xs" class="ml-auto font-normal text-muted-foreground" @click="openEditor({ project: row.project, start: row.start, end: row.end })">
                         Combler
                     </Button>
