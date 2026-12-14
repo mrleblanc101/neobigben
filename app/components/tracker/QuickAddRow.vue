@@ -42,7 +42,7 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
 
 <template>
     <form :class="ENTRY_GRID" class="min-h-13 bg-muted/25 py-2" @submit.prevent="add" @keydown.capture="focusPreviousOnBackspace">
-        <div class="-ml-1 flex items-center gap-0.5">
+        <div class="-ml-1 flex items-center justify-center gap-0.5">
             <input
                 v-time-mask.advance
                 autocomplete="off"
@@ -52,13 +52,13 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                 placeholder="HH:MM"
                 title="Début"
                 aria-label="Début"
-                class="h-7 w-0 min-w-0 flex-1 text-center font-mono text-base placeholder:text-muted-foreground"
+                class="h-7 w-[calc(5ch+0.5rem)] shrink-0 px-1 text-center font-mono text-base placeholder:text-muted-foreground"
                 :class="fieldClass"
                 @input="range.setStart(($event.target as HTMLInputElement).value)"
             >
             <span class="text-base text-muted-foreground">–</span>
             <TrackerDurationPresets
-                class="relative flex w-0 min-w-0 flex-1"
+                class="relative flex shrink-0"
                 :start="range.startMinutes.value"
                 :minutes="range.durationMinutes.value ?? undefined"
                 @duration="range.setDuration(formatMinutes($event))"
@@ -73,7 +73,7 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                     placeholder="HH:MM"
                     title="Fin"
                     aria-label="Fin"
-                    class="h-7 w-full min-w-0 text-center font-mono text-base placeholder:text-muted-foreground"
+                    class="h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base placeholder:text-muted-foreground"
                     :class="fieldClass"
                     @input="range.setEnd(($event.target as HTMLInputElement).value)"
                 >
@@ -97,7 +97,7 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
             title="Durée"
             aria-label="Durée"
             :tabindex="range.endMinutes.value === null ? 0 : -1"
-            class="h-7 w-full min-w-0 px-1 text-center font-mono text-base font-medium placeholder:text-muted-foreground"
+            class="mx-auto h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base font-medium placeholder:text-muted-foreground"
             :class="fieldClass"
             @input="range.setDuration(($event.target as HTMLInputElement).value)"
         >
