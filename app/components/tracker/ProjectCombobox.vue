@@ -17,6 +17,7 @@ const { projects, colorOf, addProject } = useTimeTracker();
 
 const root = ref<InstanceType<typeof ComboboxRoot>>();
 const query = ref("");
+const open = ref(false);
 
 const trimmed = computed(() => query.value.trim());
 // Until the user types something else, the input shows the selected project: list everything
@@ -44,13 +45,19 @@ function clear() {
 }
 
 // The selected project's name behaves like a select's value, not text: no caret to move, nothing to select.
-// Backspace or Delete unselects it in one go.
+// Backspace or Delete unselects it in one go; typing a character replaces it with a search starting with that character.
 const caretKeys = new Set(["ArrowLeft", "ArrowRight", "Home", "End"]);
 function onKeydown(event: KeyboardEvent) {
-    if (!project.value) return;
+    if (!project.value || event.isComposing) return;
     if (event.key === "Backspace" || event.key === "Delete") {
         event.preventDefault();
         clear();
+    }
+    else if (event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        clear();
+        query.value = event.key;
+        open.value = true;
     }
     else if (caretKeys.has(event.key) || ((event.metaKey || event.ctrlKey) && event.key === "a")) {
         event.preventDefault();
@@ -72,6 +79,7 @@ async function select(value: unknown) {
 <template>
     <ComboboxRoot
         ref="root"
+        v-model:open="open"
         :model-value="project"
         ignore-filter
         open-on-click
