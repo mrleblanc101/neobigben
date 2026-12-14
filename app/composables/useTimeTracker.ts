@@ -7,6 +7,8 @@ type SettingsRow = Database["public"]["Tables"]["user_settings"]["Row"];
 
 /** Whether the summary leaves out entries copied to NetSuite; a display preference kept in this browser */
 const excludeCopied = useLocalStorage("tracker:exclude-copied", true);
+/** Whether the summary shows a card for each day of the week instead of the selected day only; kept in this browser */
+const showAllDays = useLocalStorage("tracker:show-all-days", false);
 
 /** An entry as loaded, pointing at its project by id so renames don't touch entries */
 interface StoredEntry extends Omit<Entry, "project"> {
@@ -95,6 +97,7 @@ export function useTimeTracker() {
     // A workday is a fifth of the weekly goal
     const dayGoal = computed(() => weekGoal.value / 5);
     const dayTotals = computed(() => totalsByProject(entries.value, excludeCopied.value));
+    const totalsOn = (day: Date) => totalsByProject(entriesOn(day), excludeCopied.value);
     const weekTotals = computed(() => totalsByProject(weekDates.value.flatMap(entriesOn), excludeCopied.value));
 
     /** Loads projects, settings and the selected week, once per session */
@@ -403,6 +406,8 @@ export function useTimeTracker() {
         dayTotals,
         weekTotals,
         excludeCopied,
+        showAllDays,
+        totalsOn,
         editor,
         error,
         minutesOn,
