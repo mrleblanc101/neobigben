@@ -17,19 +17,13 @@ useEventListener(window, "keydown", (event: KeyboardEvent) => {
 });
 
 const title = computed(() => `${DAY_NAMES[date.value.getDay()]} ${date.value.getDate()} ${MONTH_NAMES[date.value.getMonth()]}`);
-const subtitle = computed(() => `Semaine ${weekNumber(date.value)}`);
 </script>
 
 <template>
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-col gap-0.5">
-            <h1 class="text-2xl font-semibold tracking-tight">
-                {{ title }}
-            </h1>
-            <p class="text-base text-muted-foreground">
-                {{ subtitle }}
-            </p>
-        </div>
+        <h1 class="text-2xl font-semibold tracking-tight">
+            {{ title }}
+        </h1>
         <!-- The actions take their own full-width row, the add button pushed to its end and showing only its icon on small screens -->
         <div class="flex w-full items-center gap-2">
             <!-- Dividers are their own elements: a translucent border on a button would tint with its hover background -->
