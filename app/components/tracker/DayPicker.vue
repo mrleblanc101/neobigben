@@ -11,6 +11,9 @@ import { CalendarRoot } from "reka-ui";
 const { date, goTo, daysWithEntries } = useTimeTracker();
 
 const open = ref(false);
+// The trigger sits inside a tooltip, which captures the popover's anchor: the content is placed against the trigger
+// explicitly. The ref goes on PopoverTrigger because the nested as-child slots drop one set on the button
+const trigger = useTemplateRef<{ $el: HTMLElement }>("trigger");
 const toCalendarDate = (day: Date) => new CalendarDate(day.getFullYear(), day.getMonth() + 1, day.getDate());
 const selected = computed(() => toCalendarDate(date.value));
 // The month on screen, which the arrows change without changing the displayed day
@@ -36,7 +39,7 @@ watch([open, () => `${placeholder.value.year}-${placeholder.value.month}`], asyn
 <template>
     <Popover v-model:open="open">
         <TrackerTooltip text="Choisir une date">
-            <PopoverTrigger as-child>
+            <PopoverTrigger ref="trigger" as-child>
                 <button
                     type="button"
                     aria-label="Choisir une date"
@@ -46,7 +49,7 @@ watch([open, () => `${placeholder.value.year}-${placeholder.value.month}`], asyn
                 </button>
             </PopoverTrigger>
         </TrackerTooltip>
-        <PopoverContent align="start" :side-offset="8" class="w-auto bg-background p-0">
+        <PopoverContent :reference="trigger?.$el" align="start" :side-offset="8" class="w-auto bg-background p-0">
             <!-- Weeks start on Sunday, so the weekend is the first and last column -->
             <CalendarRoot
                 v-slot="{ grid, weekDays }"

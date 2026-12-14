@@ -14,6 +14,9 @@ const renaming = ref(false);
 const draft = ref("");
 const input = ref<HTMLInputElement>();
 const menuOpen = ref(false);
+// The trigger sits inside a tooltip, which captures the menu's anchor: the content is placed against the trigger
+// explicitly. The ref goes on DropdownMenuTrigger because the nested as-child slots drop one set on the button
+const menuTrigger = useTemplateRef<{ $el: HTMLElement }>("menuTrigger");
 const colorInput = ref<HTMLInputElement>();
 const customColor = computed(() => !PROJECT_PALETTE.includes(props.project.color));
 
@@ -95,7 +98,7 @@ async function remove() {
             <div class="flex">
                 <DropdownMenu v-model:open="menuOpen">
                     <TrackerTooltip text="Plus d’actions">
-                        <DropdownMenuTrigger as-child>
+                        <DropdownMenuTrigger ref="menuTrigger" as-child>
                             <Button
                                 variant="ghost"
                                 size="icon-xs"
@@ -107,7 +110,7 @@ async function remove() {
                         </DropdownMenuTrigger>
                     </TrackerTooltip>
                     <!-- No focus back on the trigger when closing: Renommer moves it to the name field -->
-                    <DropdownMenuContent align="end" @close-auto-focus.prevent>
+                    <DropdownMenuContent :reference="menuTrigger?.$el" align="end" @close-auto-focus.prevent>
                         <DropdownMenuItem @select="toggleFavorite(project.name)">
                             <Star :class="project.fav && 'text-amber-400'" :fill="project.fav ? 'currentColor' : 'none'" />
                             {{ project.fav ? "Retirer des favoris" : "Ajouter aux favoris" }}
