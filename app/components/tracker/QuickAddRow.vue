@@ -81,9 +81,9 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                     v-if="range.endsNextDay.value"
                     variant="outline"
                     title="Se termine le lendemain : l’entrée sera séparée en deux à minuit"
-                    class="absolute -top-2 -right-1.5 h-4 bg-background px-1.5 py-0 font-mono text-base leading-none text-muted-foreground shadow-xs"
+                    class="absolute -top-2.5 -right-1.5 h-5 bg-background px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground shadow-xs"
                 >
-                    +1 j
+                    +1j
                 </Badge>
             </TrackerDurationPresets>
         </div>

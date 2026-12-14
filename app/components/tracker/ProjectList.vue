@@ -78,7 +78,7 @@ async function create() {
     <div v-if="favorites.length" class="flex flex-col gap-1.5">
         <div class="flex items-center justify-between gap-2 text-base">
             <span class="font-medium text-muted-foreground">Favoris</span>
-            <Badge variant="secondary" class="h-4 px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground">{{ favorites.length }}</Badge>
+            <Badge variant="secondary" class="h-5 px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground">{{ favorites.length }}</Badge>
         </div>
         <div ref="favoritesList" class="flex flex-col overflow-hidden rounded-lg border">
             <TrackerProjectRow
@@ -93,7 +93,7 @@ async function create() {
     <div v-if="others.length || !visible.length" class="flex flex-col gap-1.5">
         <div v-if="others.length" class="flex items-center justify-between gap-2 text-base">
             <span class="font-medium text-muted-foreground">Projets</span>
-            <Badge variant="secondary" class="h-4 px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground">{{ others.length }}</Badge>
+            <Badge variant="secondary" class="h-5 px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground">{{ others.length }}</Badge>
         </div>
         <div ref="othersList" class="flex flex-col overflow-hidden rounded-lg border">
             <TrackerProjectRow
