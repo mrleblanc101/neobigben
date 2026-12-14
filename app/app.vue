@@ -11,7 +11,7 @@ useHead({
 <template>
     <div>
         <NuxtRouteAnnouncer />
-        <TooltipProvider>
+        <TooltipProvider :delay-duration="300">
             <NuxtPage />
         </TooltipProvider>
     </div>
