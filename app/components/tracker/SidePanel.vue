@@ -55,42 +55,30 @@ const dayCards = computed(() => {
                     <span class="text-lg font-semibold tracking-tight">{{ weekTitle(date) }}</span>
                     <span class="text-sm text-muted-foreground">{{ weekRange(date) }}</span>
                 </div>
-                <TooltipProvider>
-                    <div class="flex shrink-0 items-center gap-1">
-                        <Tooltip>
-                            <TooltipTrigger as-child>
-                                <button
-                                    type="button"
-                                    aria-label="Exclure les entrées copiées dans NetSuite"
-                                    :aria-pressed="excludeCopied"
-                                    class="flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:bg-accent aria-pressed:bg-accent aria-pressed:text-foreground"
-                                    @click="excludeCopied = !excludeCopied"
-                                >
-                                    <component :is="excludeCopied ? EyeOff : Eye" class="size-4" />
-                                </button>
-                            </TooltipTrigger>
-                            <TooltipContent class="text-sm">
-                                {{ excludeCopied ? "Inclure les entrées copiées dans NetSuite" : "Exclure les entrées copiées dans NetSuite" }}
-                            </TooltipContent>
-                        </Tooltip>
-                        <Tooltip>
-                            <TooltipTrigger as-child>
-                                <button
-                                    type="button"
-                                    aria-label="Afficher seulement le jour sélectionné"
-                                    :aria-pressed="selectedDayOnly"
-                                    class="flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:bg-accent aria-pressed:bg-accent aria-pressed:text-foreground"
-                                    @click="selectedDayOnly = !selectedDayOnly"
-                                >
-                                    <component :is="selectedDayOnly ? FunnelX : Funnel" class="size-4" />
-                                </button>
-                            </TooltipTrigger>
-                            <TooltipContent class="text-sm">
-                                {{ selectedDayOnly ? "Afficher tous les jours de la semaine" : "Afficher seulement le jour sélectionné" }}
-                            </TooltipContent>
-                        </Tooltip>
-                    </div>
-                </TooltipProvider>
+                <div class="flex shrink-0 items-center gap-1">
+                    <TrackerTooltip :text="excludeCopied ? 'Inclure les entrées copiées dans NetSuite' : 'Exclure les entrées copiées dans NetSuite'">
+                        <button
+                            type="button"
+                            aria-label="Exclure les entrées copiées dans NetSuite"
+                            :aria-pressed="excludeCopied"
+                            class="flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:bg-accent aria-pressed:bg-accent aria-pressed:text-foreground"
+                            @click="excludeCopied = !excludeCopied"
+                        >
+                            <component :is="excludeCopied ? EyeOff : Eye" class="size-4" />
+                        </button>
+                    </TrackerTooltip>
+                    <TrackerTooltip :text="selectedDayOnly ? 'Afficher tous les jours de la semaine' : 'Afficher seulement le jour sélectionné'">
+                        <button
+                            type="button"
+                            aria-label="Afficher seulement le jour sélectionné"
+                            :aria-pressed="selectedDayOnly"
+                            class="flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:bg-accent aria-pressed:bg-accent aria-pressed:text-foreground"
+                            @click="selectedDayOnly = !selectedDayOnly"
+                        >
+                            <component :is="selectedDayOnly ? FunnelX : Funnel" class="size-4" />
+                        </button>
+                    </TrackerTooltip>
+                </div>
             </div>
             <TrackerSummaryCard v-for="card in dayCards" :key="card.key" :title="card.title" :subtitle="card.subtitle" :totals="card.totals" :goal="card.goal" />
             <TrackerSummaryCard :title="weekTitle(date)" :subtitle="weekRange(date)" :totals="weekTotals" :goal="weekGoal" />

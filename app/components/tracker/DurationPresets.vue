@@ -90,20 +90,22 @@ const nowUnavailable = computed(() => {
                     {{ preset.label }}
                 </Button>
                 <!-- The tooltip sits on a wrapper: a disabled button ignores the pointer -->
-                <span class="flex" :title="nowUnavailable ?? undefined">
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="xs"
-                        tabindex="-1"
-                        class="h-7 w-full px-2 text-sm font-normal"
-                        :disabled="!!nowUnavailable"
-                        @mousedown.prevent
-                        @click="pick(() => emit('end', formatMinutes(now.getHours() * 60 + now.getMinutes())))"
-                    >
-                        Maintenant
-                    </Button>
-                </span>
+                <TrackerTooltip :text="nowUnavailable">
+                    <span class="flex">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="xs"
+                            tabindex="-1"
+                            class="h-7 w-full px-2 text-sm font-normal"
+                            :disabled="!!nowUnavailable"
+                            @mousedown.prevent
+                            @click="pick(() => emit('end', formatMinutes(now.getHours() * 60 + now.getMinutes())))"
+                        >
+                            Maintenant
+                        </Button>
+                    </span>
+                </TrackerTooltip>
             </div>
             <!-- Moved 1px into the popover so its fill covers the popover border along its base -->
             <PopoverArrow :width="14" :height="7" class="-translate-y-px fill-popover stroke-border" />

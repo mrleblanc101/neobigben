@@ -43,19 +43,20 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
 <template>
     <form :class="ENTRY_GRID" class="min-h-13 bg-muted/25 py-2" @submit.prevent="add" @keydown.capture="focusPreviousOnBackspace">
         <div class="-ml-1 flex items-center justify-center gap-0.5">
-            <input
-                v-time-mask.advance
-                autocomplete="off"
-                :value="range.start.value"
-                inputmode="numeric"
-                maxlength="5"
-                placeholder="HH:MM"
-                title="Début"
-                aria-label="Début"
-                class="h-7 w-[calc(5ch+0.5rem)] shrink-0 px-1 text-center font-mono text-base placeholder:text-muted-foreground"
-                :class="fieldClass"
-                @input="range.setStart(($event.target as HTMLInputElement).value)"
-            >
+            <TrackerTooltip text="Début">
+                <input
+                    v-time-mask.advance
+                    autocomplete="off"
+                    :value="range.start.value"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="HH:MM"
+                    aria-label="Début"
+                    class="h-7 w-[calc(5ch+0.5rem)] shrink-0 px-1 text-center font-mono text-base placeholder:text-muted-foreground"
+                    :class="fieldClass"
+                    @input="range.setStart(($event.target as HTMLInputElement).value)"
+                >
+            </TrackerTooltip>
             <span class="text-base text-muted-foreground">–</span>
             <TrackerDurationPresets
                 class="relative flex shrink-0"
@@ -64,43 +65,45 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                 @duration="range.setDuration(formatMinutes($event))"
                 @end="range.setEnd"
             >
-                <input
-                    v-time-mask.advance
-                    autocomplete="off"
-                    :value="range.end.value"
-                    inputmode="numeric"
-                    maxlength="5"
-                    placeholder="HH:MM"
-                    title="Fin"
-                    aria-label="Fin"
-                    class="h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base placeholder:text-muted-foreground"
-                    :class="fieldClass"
-                    @input="range.setEnd(($event.target as HTMLInputElement).value)"
-                >
-                <Badge
-                    v-if="range.endsNextDay.value"
-                    variant="outline"
-                    title="Se termine le lendemain : l’entrée sera séparée en deux à minuit"
-                    class="absolute -top-2.5 -right-1.5 h-5 bg-background px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground shadow-xs"
-                >
-                    +1j
-                </Badge>
+                <TrackerTooltip text="Fin">
+                    <input
+                        v-time-mask.advance
+                        autocomplete="off"
+                        :value="range.end.value"
+                        inputmode="numeric"
+                        maxlength="5"
+                        placeholder="HH:MM"
+                        aria-label="Fin"
+                        class="h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base placeholder:text-muted-foreground"
+                        :class="fieldClass"
+                        @input="range.setEnd(($event.target as HTMLInputElement).value)"
+                    >
+                </TrackerTooltip>
+                <TrackerTooltip v-if="range.endsNextDay.value" text="Se termine le lendemain : l’entrée sera séparée en deux à minuit">
+                    <Badge
+                        variant="outline"
+                        class="absolute -top-2.5 -right-1.5 h-5 bg-background px-1.5 py-0 font-mono text-sm leading-none text-muted-foreground shadow-xs"
+                    >
+                        +1j
+                    </Badge>
+                </TrackerTooltip>
             </TrackerDurationPresets>
         </div>
-        <input
-            v-time-mask
-            autocomplete="off"
-            :value="range.duration.value"
-            inputmode="numeric"
-            maxlength="5"
-            placeholder="00:00"
-            title="Durée"
-            aria-label="Durée"
-            :tabindex="range.endMinutes.value === null ? 0 : -1"
-            class="mx-auto h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base font-medium placeholder:text-muted-foreground"
-            :class="fieldClass"
-            @input="range.setDuration(($event.target as HTMLInputElement).value)"
-        >
+        <TrackerTooltip text="Durée">
+            <input
+                v-time-mask
+                autocomplete="off"
+                :value="range.duration.value"
+                inputmode="numeric"
+                maxlength="5"
+                placeholder="00:00"
+                aria-label="Durée"
+                :tabindex="range.endMinutes.value === null ? 0 : -1"
+                class="mx-auto h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base font-medium placeholder:text-muted-foreground"
+                :class="fieldClass"
+                @input="range.setDuration(($event.target as HTMLInputElement).value)"
+            >
+        </TrackerTooltip>
         <TrackerProjectCombobox v-model="project" variant="inline" />
         <!-- One line that grows with its content (CSS field-sizing); Enter adds the entry, Shift+Enter starts a new line -->
         <textarea

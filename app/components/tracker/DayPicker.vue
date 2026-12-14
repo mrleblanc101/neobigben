@@ -35,16 +35,17 @@ watch([open, () => `${placeholder.value.year}-${placeholder.value.month}`], asyn
 
 <template>
     <Popover v-model:open="open">
-        <PopoverTrigger as-child>
-            <button
-                type="button"
-                title="Choisir une date"
-                aria-label="Choisir une date"
-                class="flex size-9 items-center justify-center rounded-md border hover:bg-accent data-[state=open]:bg-accent"
-            >
-                <CalendarDays class="size-4" />
-            </button>
-        </PopoverTrigger>
+        <TrackerTooltip text="Choisir une date">
+            <PopoverTrigger as-child>
+                <button
+                    type="button"
+                    aria-label="Choisir une date"
+                    class="flex size-9 items-center justify-center rounded-md border hover:bg-accent data-[state=open]:bg-accent"
+                >
+                    <CalendarDays class="size-4" />
+                </button>
+            </PopoverTrigger>
+        </TrackerTooltip>
         <PopoverContent align="start" :side-offset="8" class="w-auto bg-background p-0">
             <!-- Weeks start on Sunday, so the weekend is the first and last column -->
             <CalendarRoot

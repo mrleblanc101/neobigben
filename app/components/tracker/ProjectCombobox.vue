@@ -108,17 +108,17 @@ async function select(value: unknown) {
                 @keydown="onKeydown"
                 @mousedown="onMousedown"
             />
-            <button
-                v-if="project"
-                type="button"
-                aria-label="Retirer le projet"
-                title="Retirer le projet"
-                class="absolute flex size-5 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-                :class="variant === 'field' ? 'right-7' : 'right-6'"
-                @click="clear"
-            >
-                <X class="size-4" />
-            </button>
+            <TrackerTooltip v-if="project" text="Retirer le projet">
+                <button
+                    type="button"
+                    aria-label="Retirer le projet"
+                    class="absolute flex size-5 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                    :class="variant === 'field' ? 'right-7' : 'right-6'"
+                    @click="clear"
+                >
+                    <X class="size-4" />
+                </button>
+            </TrackerTooltip>
             <ComboboxTrigger
                 aria-label="Afficher les projets"
                 class="absolute flex items-center text-muted-foreground"

@@ -80,27 +80,32 @@ async function remove() {
                 @keydown.esc="renaming = false"
                 @blur="commit"
             >
-            <Button variant="ghost" size="icon-xs" title="Annuler" class="size-7 text-muted-foreground" @mousedown.prevent="renaming = false">
-                <X class="size-4" />
-            </Button>
+            <TrackerTooltip text="Annuler">
+                <Button variant="ghost" size="icon-xs" aria-label="Annuler" class="size-7 text-muted-foreground" @mousedown.prevent="renaming = false">
+                    <X class="size-4" />
+                </Button>
+            </TrackerTooltip>
         </template>
         <template v-else>
-            <span class="min-w-0 flex-1 truncate font-medium" :class="{ 'cursor-text': !draggable }" title="Double-cliquer pour renommer" @dblclick="startRename">
-                {{ project.name }}
-            </span>
+            <TrackerTooltip text="Double-cliquer pour renommer">
+                <span class="min-w-0 flex-1 truncate font-medium" :class="{ 'cursor-text': !draggable }" @dblclick="startRename">
+                    {{ project.name }}
+                </span>
+            </TrackerTooltip>
             <div class="flex">
                 <DropdownMenu v-model:open="menuOpen">
-                    <DropdownMenuTrigger as-child>
-                        <Button
-                            variant="ghost"
-                            size="icon-xs"
-                            title="Plus d’actions"
-                            aria-label="Plus d’actions"
-                            class="size-7 text-muted-foreground/70 data-[state=open]:bg-accent"
-                        >
-                            <Ellipsis class="size-4" />
-                        </Button>
-                    </DropdownMenuTrigger>
+                    <TrackerTooltip text="Plus d’actions">
+                        <DropdownMenuTrigger as-child>
+                            <Button
+                                variant="ghost"
+                                size="icon-xs"
+                                aria-label="Plus d’actions"
+                                class="size-7 text-muted-foreground/70 data-[state=open]:bg-accent"
+                            >
+                                <Ellipsis class="size-4" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                    </TrackerTooltip>
                     <!-- No focus back on the trigger when closing: Renommer moves it to the name field -->
                     <DropdownMenuContent align="end" @close-auto-focus.prevent>
                         <DropdownMenuItem @select="toggleFavorite(project.name)">
@@ -160,15 +165,17 @@ async function remove() {
                     class="sr-only"
                     @change="setCustomColor"
                 >
-                <Button
-                    variant="ghost"
-                    size="icon-xs"
-                    title="Nouvelle entrée"
-                    class="size-7 text-muted-foreground/70 hover:bg-emerald-500/12 hover:text-emerald-600 dark:hover:bg-emerald-500/12 dark:hover:text-emerald-400"
-                    @click="openEditor({ project: project.name })"
-                >
-                    <Plus class="size-4" />
-                </Button>
+                <TrackerTooltip text="Nouvelle entrée">
+                    <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        aria-label="Nouvelle entrée"
+                        class="size-7 text-muted-foreground/70 hover:bg-emerald-500/12 hover:text-emerald-600 dark:hover:bg-emerald-500/12 dark:hover:text-emerald-400"
+                        @click="openEditor({ project: project.name })"
+                    >
+                        <Plus class="size-4" />
+                    </Button>
+                </TrackerTooltip>
             </div>
         </template>
     </div>

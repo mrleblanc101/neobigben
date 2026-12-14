@@ -11,6 +11,8 @@ useHead({
 <template>
     <div>
         <NuxtRouteAnnouncer />
-        <NuxtPage />
+        <TooltipProvider>
+            <NuxtPage />
+        </TooltipProvider>
     </div>
 </template>

@@ -12,15 +12,16 @@ const panelOpen = useState("tracker:panel-open", () => false);
         </NuxtLink>
         <div class="flex items-center gap-3">
             <TrackerWeekProgress />
-            <button
-                type="button"
-                aria-label="Résumé et projets"
-                title="Résumé et projets"
-                class="grid size-9 place-items-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
-                @click="panelOpen = true"
-            >
-                <PanelRight class="size-4" />
-            </button>
+            <TrackerTooltip text="Résumé et projets">
+                <button
+                    type="button"
+                    aria-label="Résumé et projets"
+                    class="grid size-9 place-items-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
+                    @click="panelOpen = true"
+                >
+                    <PanelRight class="size-4" />
+                </button>
+            </TrackerTooltip>
             <TrackerUserMenu />
         </div>
     </header>
