@@ -33,7 +33,7 @@ watch(() => dateKey(startOfWeek(date.value)), () => loadWeek(date.value));
                 <TrackerDayToolbar />
                 <TrackerEntriesTable />
             </main>
-            <TrackerSidePanel v-if="isDesktop" class="sticky top-14 min-h-[calc(100svh-(--spacing(14)))] border-l" />
+            <TrackerSidePanel v-if="isDesktop" class="sticky top-14 h-[calc(100svh-(--spacing(14)))] overflow-y-auto overscroll-contain border-l" />
         </div>
         <Sheet v-if="!isDesktop" v-model:open="panelOpen">
             <SheetContent class="w-96 max-w-[calc(100vw-(--spacing(12)))] gap-0 overflow-y-auto sm:max-w-none">
