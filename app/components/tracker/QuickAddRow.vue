@@ -52,7 +52,7 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                     maxlength="5"
                     placeholder="HH:MM"
                     aria-label="Début"
-                    class="h-7 w-[calc(5ch+0.5rem)] shrink-0 px-1 text-center font-mono text-base placeholder:text-muted-foreground"
+                    class="h-7 w-[calc(5ch+0.5rem+2px)] shrink-0 px-1 text-center font-mono text-base placeholder:text-muted-foreground"
                     :class="fieldClass"
                     @input="range.setStart(($event.target as HTMLInputElement).value)"
                 >
@@ -74,7 +74,7 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                         maxlength="5"
                         placeholder="HH:MM"
                         aria-label="Fin"
-                        class="h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base placeholder:text-muted-foreground"
+                        class="h-7 w-[calc(5ch+0.5rem+2px)] px-1 text-center font-mono text-base placeholder:text-muted-foreground"
                         :class="fieldClass"
                         @input="range.setEnd(($event.target as HTMLInputElement).value)"
                     >
@@ -99,7 +99,7 @@ const fieldClass = "rounded-sm bg-transparent outline-none hover:bg-muted focus:
                 placeholder="00:00"
                 aria-label="Durée"
                 :tabindex="range.endMinutes.value === null ? 0 : -1"
-                class="mx-auto h-7 w-[calc(5ch+0.5rem)] px-1 text-center font-mono text-base font-medium placeholder:text-muted-foreground"
+                class="mx-auto h-7 w-[calc(5ch+0.5rem+2px)] px-1 text-center font-mono text-base font-medium placeholder:text-muted-foreground"
                 :class="fieldClass"
                 @input="range.setDuration(($event.target as HTMLInputElement).value)"
             >
