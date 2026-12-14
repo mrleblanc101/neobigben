@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { useEventListener } from "@vueuse/core";
 
-const { addEntry } = useTimeTracker();
+const { addEntry, nextStart } = useTimeTracker();
 
 const project = ref("");
 const note = ref("");
 const range = useTimeRange();
 const noteInput = ref<HTMLTextAreaElement>();
+
+// The start follows where the day's last entry ends, as long as the user hasn't typed a start of their own
+watch(nextStart, (value, previous) => {
+    if (!range.start.value || range.start.value === previous) range.setStart(value);
+}, { immediate: true });
 
 const saving = ref(false);
 const canAdd = computed(() => !!project.value && range.valid.value);
@@ -24,7 +29,7 @@ async function add() {
     if (added) {
         project.value = "";
         note.value = "";
-        range.reset();
+        range.reset(nextStart.value);
     }
 }
 

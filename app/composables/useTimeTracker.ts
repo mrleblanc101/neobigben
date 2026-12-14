@@ -87,6 +87,14 @@ export function useTimeTracker() {
     const minutesOn = (day: Date) => entriesOn(day).reduce((sum, entry) => sum + entryMinutes(entry), 0);
 
     const entries = computed(() => entriesOn(date.value));
+    /**
+     * Where a new entry starts: where the day's last entry ends, or the day start from the settings on an empty day.
+     * After an entry ending at midnight (24:00) there's nothing left of the day to start from, so it's blank.
+     */
+    const nextStart = computed(() => {
+        const lastEnd = entries.value.reduce<string | null>((latest, e) => (!latest || toMinutes(e.end) > toMinutes(latest) ? e.end : latest), null);
+        return lastEnd === "24:00" ? "" : lastEnd ?? dayStart.value;
+    });
     const isToday = computed(() => dateKey(date.value) === dateKey(new Date()));
     const weekDates = computed(() => {
         const sunday = startOfWeek(date.value);
@@ -357,11 +365,9 @@ export function useTimeTracker() {
     }
 
     function openEditor(entry?: Entry | Partial<EntryDraft>) {
-        // A new entry picks up where the day's last entry ends, or at the day start from the settings on an empty day.
-        // The rest starts blank, apart from what the caller knows (a gap's range, a project row's project).
-        const lastEnd = entries.value.reduce<string | null>((latest, e) => (!latest || toMinutes(e.end) > toMinutes(latest) ? e.end : latest), null);
-        // After an entry ending at midnight (24:00) there's nothing left of the day to start from
-        const defaults: EntryDraft = { project: "", start: lastEnd === "24:00" ? "" : lastEnd ?? dayStart.value, end: "", note: "" };
+        // A new entry starts at `nextStart`; the rest starts blank, apart from what the caller knows
+        // (a gap's range, a project row's project)
+        const defaults: EntryDraft = { project: "", start: nextStart.value, end: "", note: "" };
         editor.value = entry && "id" in entry
             ? { id: entry.id, form: { project: entry.project, start: entry.start, end: entry.end, note: entry.note }, day: dateKey(date.value) }
             : { id: "new", form: { ...defaults, ...entry } };
@@ -395,6 +401,7 @@ export function useTimeTracker() {
         date,
         isToday,
         entries,
+        nextStart,
         projects,
         weeklyGoalHours,
         dayStart,
