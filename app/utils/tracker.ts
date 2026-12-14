@@ -176,8 +176,9 @@ export function weekNumber(date: Date) {
     return Math.floor((dayOfYear + jan1.getDay()) / 7) + 1;
 }
 
-/** "Semaine 39" */
+/** "Cette semaine" for the current week, otherwise "Semaine 39" */
 export function weekTitle(date: Date) {
+    if (dateKey(startOfWeek(date)) === dateKey(startOfWeek(new Date()))) return "Cette semaine";
     return `Semaine ${weekNumber(date)}`;
 }
 

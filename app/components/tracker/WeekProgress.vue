@@ -80,9 +80,9 @@ function valueClass(d: (typeof days.value)[number]) {
         </PopoverTrigger>
         <PopoverContent align="end" :side-offset="8" class="flex w-75 flex-col bg-background p-0">
             <div class="flex flex-col gap-3 border-b p-4">
-                <div class="flex items-baseline justify-between gap-3">
-                    <span class="text-base font-semibold">{{ weekTitle(date) }}</span>
-                    <span class="text-sm text-muted-foreground">{{ weekRange(date) }}</span>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <span class="text-base font-semibold whitespace-nowrap">{{ weekTitle(date) }}</span>
+                    <span class="text-sm whitespace-nowrap text-muted-foreground">{{ weekRange(date) }}</span>
                 </div>
                 <div class="flex items-baseline justify-between gap-3 font-mono">
                     <div class="flex items-baseline gap-1.5">
