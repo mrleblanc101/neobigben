@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { SlidersHorizontal } from "@lucide/vue";
+import { Eye, EyeOff, Funnel, FunnelX } from "@lucide/vue";
 
-const { date, isToday, weekDates, dayTotals, weekTotals, totalsOn, dayGoal, weekGoal, excludeCopied, showAllDays } = useTimeTracker();
+const { date, isToday, weekDates, dayTotals, weekTotals, totalsOn, dayGoal, weekGoal, excludeCopied, selectedDayOnly } = useTimeTracker();
 
 const tabs = ["Résumé", "Projets"] as const;
 // Shared state, so the tab survives the off-canvas closing
@@ -9,7 +9,7 @@ const tab = useState<(typeof tabs)[number]>("tracker:panel-tab", () => "Résumé
 
 // One card per day of the week, or the selected day only
 const dayCards = computed(() => {
-    if (!showAllDays.value) {
+    if (selectedDayOnly.value) {
         const d = date.value;
         return [
             {
@@ -55,29 +55,42 @@ const dayCards = computed(() => {
                     <span class="text-lg font-semibold tracking-tight">{{ weekTitle(date) }}</span>
                     <span class="text-sm text-muted-foreground">{{ weekRange(date) }}</span>
                 </div>
-                <Popover>
-                    <PopoverTrigger as-child>
-                        <button
-                            type="button"
-                            aria-label="Options d’affichage"
-                            title="Options d’affichage"
-                            class="flex size-9 shrink-0 items-center justify-center rounded-md border hover:bg-accent data-[state=open]:bg-accent"
-                        >
-                            <SlidersHorizontal class="size-4" />
-                        </button>
-                    </PopoverTrigger>
-                    <PopoverContent align="end" :side-offset="8" class="flex w-auto flex-col bg-background p-1">
-                        <span class="px-2 pt-1.5 pb-1 text-sm font-medium text-muted-foreground">Affichage</span>
-                        <label class="flex h-9 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-base whitespace-nowrap hover:bg-accent">
-                            <Switch v-model="excludeCopied" class="shrink-0" />
-                            Exclure les entrées copiées dans NetSuite
-                        </label>
-                        <label class="flex h-9 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-base whitespace-nowrap hover:bg-accent">
-                            <Switch v-model="showAllDays" class="shrink-0" />
-                            Afficher tous les jours de la semaine
-                        </label>
-                    </PopoverContent>
-                </Popover>
+                <TooltipProvider>
+                    <div class="flex shrink-0 items-center gap-1">
+                        <Tooltip>
+                            <TooltipTrigger as-child>
+                                <button
+                                    type="button"
+                                    aria-label="Exclure les entrées copiées dans NetSuite"
+                                    :aria-pressed="excludeCopied"
+                                    class="flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:bg-accent aria-pressed:bg-accent aria-pressed:text-foreground"
+                                    @click="excludeCopied = !excludeCopied"
+                                >
+                                    <component :is="excludeCopied ? EyeOff : Eye" class="size-4" />
+                                </button>
+                            </TooltipTrigger>
+                            <TooltipContent class="text-sm">
+                                {{ excludeCopied ? "Inclure les entrées copiées dans NetSuite" : "Exclure les entrées copiées dans NetSuite" }}
+                            </TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                            <TooltipTrigger as-child>
+                                <button
+                                    type="button"
+                                    aria-label="Afficher seulement le jour sélectionné"
+                                    :aria-pressed="selectedDayOnly"
+                                    class="flex size-9 items-center justify-center rounded-md border text-muted-foreground hover:bg-accent aria-pressed:bg-accent aria-pressed:text-foreground"
+                                    @click="selectedDayOnly = !selectedDayOnly"
+                                >
+                                    <component :is="selectedDayOnly ? FunnelX : Funnel" class="size-4" />
+                                </button>
+                            </TooltipTrigger>
+                            <TooltipContent class="text-sm">
+                                {{ selectedDayOnly ? "Afficher tous les jours de la semaine" : "Afficher seulement le jour sélectionné" }}
+                            </TooltipContent>
+                        </Tooltip>
+                    </div>
+                </TooltipProvider>
             </div>
             <TrackerSummaryCard v-for="card in dayCards" :key="card.key" :title="card.title" :subtitle="card.subtitle" :totals="card.totals" :goal="card.goal" />
             <TrackerSummaryCard :title="weekTitle(date)" :subtitle="weekRange(date)" :totals="weekTotals" :goal="weekGoal" />

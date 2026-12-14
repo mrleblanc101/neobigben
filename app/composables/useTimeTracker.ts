@@ -7,8 +7,8 @@ type SettingsRow = Database["public"]["Tables"]["user_settings"]["Row"];
 
 /** Whether the summary leaves out entries copied to NetSuite; a display preference kept in this browser */
 const excludeCopied = useLocalStorage("tracker:exclude-copied", true);
-/** Whether the summary shows a card for each day of the week instead of the selected day only; kept in this browser */
-const showAllDays = useLocalStorage("tracker:show-all-days", false);
+/** Whether the summary shows the selected day only instead of a card for each day of the week; kept in this browser */
+const selectedDayOnly = useLocalStorage("tracker:selected-day-only", false);
 
 /** An entry as loaded, pointing at its project by id so renames don't touch entries */
 interface StoredEntry extends Omit<Entry, "project"> {
@@ -406,7 +406,7 @@ export function useTimeTracker() {
         dayTotals,
         weekTotals,
         excludeCopied,
-        showAllDays,
+        selectedDayOnly,
         totalsOn,
         editor,
         error,
