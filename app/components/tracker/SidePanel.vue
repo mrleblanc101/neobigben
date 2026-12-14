@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { Eye, EyeOff, Funnel, FunnelX } from "@lucide/vue";
 
-const { date, isToday, weekDates, dayTotals, weekTotals, totalsOn, dayGoal, weekGoal, excludeCopied, selectedDayOnly } = useTimeTracker();
+const { date, isToday, weekDates, dayTotals, weekTotals, totalsOn, minutesOn, dayGoal, weekGoal, excludeCopied, selectedDayOnly } = useTimeTracker();
 
 const tabs = ["Résumé", "Projets"] as const;
 // Shared state, so the tab survives the off-canvas closing
 const tab = useState<(typeof tabs)[number]>("tracker:panel-tab", () => "Résumé");
 
-// One card per day of the week, or the selected day only
+// One card per day of the week, or the selected day only. Days after today show up only once they have an entry.
 const dayCards = computed(() => {
     if (selectedDayOnly.value) {
         const d = date.value;
@@ -21,7 +21,8 @@ const dayCards = computed(() => {
             },
         ];
     }
-    return weekDates.value.map(d => {
+    const today = dateKey(new Date());
+    return weekDates.value.filter(d => dateKey(d) <= today || minutesOn(d) > 0).map(d => {
         const weekend = d.getDay() === 0 || d.getDay() === 6;
         return {
             key: dateKey(d),
