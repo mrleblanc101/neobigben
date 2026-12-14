@@ -3,7 +3,7 @@ import { Pause } from "@lucide/vue";
 import { useElementSize } from "@vueuse/core";
 
 type Row =
-    | { type: "gap"; key: string; start: string; end: string; project: string }
+    | { type: "gap"; key: string; start: string; end: string }
     | { type: "entry"; key: string; entry: Entry };
 
 const { entries, weekLoaded, colorOf, openEditor } = useTimeTracker();
@@ -21,7 +21,7 @@ const rows = computed(() => {
     let latestEnd: string | null = null;
     for (const entry of entries.value) {
         if (latestEnd && toMinutes(entry.start) > toMinutes(latestEnd)) {
-            result.push({ type: "gap", key: `gap-${entry.id}`, start: latestEnd, end: entry.start, project: entry.project });
+            result.push({ type: "gap", key: `gap-${entry.id}`, start: latestEnd, end: entry.start });
         }
         result.push({ type: "entry", key: `entry-${entry.id}`, entry });
         if (!latestEnd || toMinutes(entry.end) > toMinutes(latestEnd)) latestEnd = entry.end;
@@ -63,7 +63,7 @@ const overlapping = computed(() => new Set(entries.value
                             Pause · <span class="font-mono">{{ formatMinutes(toMinutes(row.end) - toMinutes(row.start)) }}</span>
                         </span>
                         <span class="font-mono text-base text-muted-foreground/70">{{ row.start }} – {{ row.end }}</span>
-                        <Button variant="ghost" size="xs" class="ml-auto font-normal text-muted-foreground" @click="openEditor({ project: row.project, start: row.start, end: row.end })">
+                        <Button variant="ghost" size="xs" class="ml-auto font-normal text-muted-foreground" @click="openEditor({ start: row.start, end: row.end })">
                             Combler
                         </Button>
                     </div>
@@ -109,7 +109,7 @@ const overlapping = computed(() => new Set(entries.value
                         </span>
                         <span class="font-mono text-base whitespace-nowrap text-muted-foreground/70">{{ row.start }} – {{ row.end }}</span>
                     </div>
-                    <Button variant="ghost" size="xs" class="ml-auto font-normal text-muted-foreground" @click="openEditor({ project: row.project, start: row.start, end: row.end })">
+                    <Button variant="ghost" size="xs" class="ml-auto font-normal text-muted-foreground" @click="openEditor({ start: row.start, end: row.end })">
                         Combler
                     </Button>
                 </div>
